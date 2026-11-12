@@ -1780,13 +1780,6 @@ body.light .pro-badge {
   line-height: 1.45;
 }
 
-.depth-card-cost {
-  margin-top: 2px;
-  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", monospace;
-  font-size: 0.75rem;
-  color: var(--primary-text);
-}
-
 /* home: opcoes */
 
 .home-branch {
@@ -2048,8 +2041,7 @@ body[data-modo="pro"] .home-page::after {
   cursor: pointer;
 }
 
-.depth-card[data-travado="sim"] .depth-card-note,
-.depth-card[data-travado="sim"] .depth-card-cost {
+.depth-card[data-travado="sim"] .depth-card-note {
   opacity: 0.62;
 }
 
@@ -2059,8 +2051,7 @@ body[data-modo="pro"] .home-page::after {
   box-shadow: 0 10px 30px -14px var(--primary-glow);
 }
 
-.depth-card[data-travado="sim"]:hover .depth-card-note,
-.depth-card[data-travado="sim"]:hover .depth-card-cost {
+.depth-card[data-travado="sim"]:hover .depth-card-note {
   opacity: 1;
 }
 

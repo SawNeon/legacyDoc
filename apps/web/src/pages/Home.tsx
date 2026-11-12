@@ -16,7 +16,6 @@ import type { PreparedUpload } from "../services/upload";
 type DepthInfo = {
   title: string;
   note: string;
-  cost: string;
 };
 
 const TODOS_OS_NIVEIS = ["basic", "standard", "pro"] as const;
@@ -25,17 +24,14 @@ const DEPTH_INFO: Record<string, DepthInfo> = {
   basic: {
     title: "Básico",
     note: "Documenta cada função, classe e método do repositório.",
-    cost: "~US$ 0,002 por arquivo",
   },
   standard: {
     title: "Padrão",
     note: "Soma os pontos de melhoria: risco, complexidade e code smell.",
-    cost: "~US$ 0,009 por arquivo",
   },
   pro: {
     title: "Completo",
     note: "Soma a auditoria que confere a documentação contra o código.",
-    cost: "~US$ 0,023 por arquivo",
   },
 };
 
@@ -335,7 +331,6 @@ export default function Home() {
                     </span>
 
                     <span className="depth-card-note">{info?.note}</span>
-                    <span className="depth-card-cost">{info?.cost}</span>
 
                     {!liberado && (
                       <span className="depth-card-trava">

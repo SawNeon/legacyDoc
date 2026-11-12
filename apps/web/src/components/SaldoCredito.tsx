@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { getUsage, type UsageInfo } from "../services/api";
 import { balanceState } from "../services/billingForm";
 
-function reais(valor: number) {
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function creditos(valor: number) {
+  return valor.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 }
 
 function data(iso: string) {
@@ -35,8 +35,8 @@ export default function SaldoCredito() {
       <div className="saldo-topo">
         <span>Saldo</span>
         <strong className="mono">
-          {reais(uso.credits_remaining_brl)}{" "}
-          <small>de {reais(uso.credits_total_brl)}</small>
+          {creditos(uso.credits_remaining_brl)}{" "}
+          <small>de {creditos(uso.credits_total_brl)} créditos</small>
         </strong>
       </div>
 
@@ -58,7 +58,7 @@ export default function SaldoCredito() {
             ? `${usado}% do saldo usado. O do plano renova em ${data(uso.renews_at)}.`
             : `${usado}% usado · renova em ${data(uso.renews_at)}`}
         {uso.topups.length > 0 &&
-          ` · inclui ${reais(uso.topups.reduce((soma, item) => soma + item.remaining_brl, 0))} de recarga`}
+          ` · inclui ${creditos(uso.topups.reduce((soma, item) => soma + item.remaining_brl, 0))} créditos de recarga`}
       </p>
     </div>
   );
