@@ -1132,6 +1132,22 @@ body.light .result-page {
   padding: 34px 52px 0;
 }
 
+@media (min-width: 1051px) {
+  .report-grid-bottom.com-melhorias {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .report-grid-bottom.com-melhorias .improvements-card {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .report-grid-bottom.com-melhorias .improvement-list {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    align-items: start;
+  }
+}
+
 .code-insight-card,
 .improvements-card,
 .modules-card {
@@ -1180,6 +1196,13 @@ body.light .result-page {
   background: var(--paper-bg);
 }
 
+.improvement-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
 .improvement-item strong {
   color: var(--paper-text);
   font-size: 0.92rem;
@@ -1192,10 +1215,8 @@ body.light .result-page {
   font-size: 0.82rem;
 }
 
-.improvement-item span {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+.improvement-severity {
+  flex-shrink: 0;
 
   padding: 4px 8px;
   border-radius: 999px;
@@ -1204,17 +1225,17 @@ body.light .result-page {
   font-weight: 700;
 }
 
-.improvement-item.high span {
+.improvement-item.high .improvement-severity {
   background: var(--warning-soft);
   color: var(--warning);
 }
 
-.improvement-item.medium span {
+.improvement-item.medium .improvement-severity {
   background: var(--brand-100);
   color: var(--primary-dark);
 }
 
-.improvement-item.low span {
+.improvement-item.low .improvement-severity {
   background: var(--success-soft);
   color: var(--success);
 }
@@ -2115,6 +2136,7 @@ body[data-modo="pro"] .home-page::after {
   background: var(--paper-tint);
   color: var(--paper-ink);
   font-size: 0.78rem;
+  overflow-wrap: anywhere;
 }
 
 .melhorias-travadas {

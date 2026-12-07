@@ -464,7 +464,10 @@ export default function Resultado() {
             </div>
           </section>
 
-          <section className="report-grid-bottom" data-revelar>
+          <section
+            className={`report-grid-bottom${findings.length > 0 ? " com-melhorias" : ""}`}
+            data-revelar
+          >
             <div className="code-insight-card">
               <div className="section-heading">
                 <span>&lt;/&gt;</span>
@@ -500,7 +503,14 @@ status: ${result.status || "success"}`}
                       key={ponto.id}
                       className={`improvement-item ${classeDeSeveridade(ponto.severity)}`}
                     >
-                      <strong>{ponto.title}</strong>
+                      <div className="improvement-head">
+                        <strong>{ponto.title}</strong>
+
+                        <span className="improvement-severity">
+                          {ROTULO_DE_SEVERIDADE[ponto.severity] ?? ponto.severity}
+                        </span>
+                      </div>
+
                       <p>{ponto.detail}</p>
 
                       {ponto.suggestion && (
@@ -513,8 +523,6 @@ status: ${result.status || "success"}`}
                           {ponto.line_start ? `:${ponto.line_start}` : ""}
                         </span>
                       )}
-
-                      <span>{ROTULO_DE_SEVERIDADE[ponto.severity] ?? ponto.severity}</span>
                     </div>
                   ))}
                 </div>
